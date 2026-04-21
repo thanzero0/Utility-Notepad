@@ -348,31 +348,3 @@ renderTabs();
 updateStats();
 updateLineNumbers();
 editor.focus();
-
-// Welcome message if empty
-if (!editor.value) {
-  editor.value = `  notepad~ — terminal text editor
-  ─────────────────────────────────────
-  Ctrl+S     simpan & download file
-  Ctrl+T     buka tab baru
-  Ctrl+W     tutup tab
-  Ctrl+P     command palette
-  Escape     masuk mode perintah (:)
-  
-  contoh perintah:
-    :w         simpan
-    :clear     bersihkan semua teks
-    :date      sisipkan tanggal sekarang
-    :upper     ubah ke UPPERCASE
-    :lower     ubah ke lowercase
-    :sort      urutkan baris
-    :trim      bersihkan whitespace
-    :count     hitung kata & karakter
-    :e nama.txt  rename file
-  ─────────────────────────────────────
-  hapus baris ini dan mulai menulis...
-`;
-  updateStats();
-  updateLineNumbers();
-  markUnsaved();
-}
