@@ -3,71 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>notepad~</title>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<title>Notepad</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-<div class="shell">
-  <!-- Titlebar -->
-  <div class="titlebar">
-    <div class="titlebar-left">
-      <div class="window-dots">
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
-      </div>
-      <div class="title-text">notepad~ — <span id="current-title">untitled.txt</span></div>
-    </div>
-    <div class="titlebar-right">
-      <div class="tb-stat">encoding <span>UTF-8</span></div>
-      <div class="tb-stat">eol <span>LF</span></div>
-      <div class="tb-stat" id="tb-time"></div>
-    </div>
+  <div class="menubar">
+    <div class="menu-item" id="menu-file">File</div>
+    <div class="menu-item" id="menu-edit">Edit</div>
+    <div class="menu-item" id="menu-format">Format</div>
+    <div class="menu-item" id="menu-view">View</div>
+    <div class="menu-item" id="menu-help">Help</div>
   </div>
-
-  <!-- Tabbar -->
-  <div class="tabbar" id="tabbar">
-    <!-- tabs rendered by JS -->
-    <button class="tab-new" onclick="newTab()" title="New tab (Ctrl+T)">+</button>
-  </div>
-
-  <!-- Editor -->
-  <div class="editor-wrap">
-    <div class="line-numbers" id="line-numbers"></div>
-    <div class="editor-inner">
-      <textarea id="editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"
-        placeholder="-- insert mode --&#10;&#10;Ctrl+S  simpan   Ctrl+T  tab baru&#10;Ctrl+P  command  Ctrl+W  tutup tab"></textarea>
+  
+  <textarea id="editor" spellcheck="false" autofocus></textarea>
+  
+  <div class="statusbar" id="statusbar">
+    <div class="status-left"></div>
+    <div class="status-right">
+      <div class="status-item">Ln <span id="ln">1</span>, Col <span id="col">1</span></div>
+      <div class="status-item">100%</div>
+      <div class="status-item">Windows (CRLF)</div>
+      <div class="status-item">UTF-8</div>
     </div>
   </div>
 
-  <!-- Command line -->
-  <div class="cmdline">
-    <div class="mode-indicator insert" id="mode-indicator">INSERT</div>
-    <div class="cmd-input-wrap">
-      <span class="cmd-prompt" id="cmd-prompt" style="display:none">:</span>
-      <input type="text" id="cmd-input" placeholder="ketik perintah atau Ctrl+P untuk palette..." style="display:none">
-    </div>
-    <div class="statusbar">
-      <div class="sb-item">ln <span id="sb-line">1</span> col <span id="sb-col">1</span></div>
-      <div class="sb-item"><span id="sb-words">0</span> kata</div>
-      <div class="sb-item"><span id="sb-chars">0</span> char</div>
-    </div>
-  </div>
-</div>
-
-<!-- Command palette -->
-<div id="palette">
-  <div class="palette-input-wrap">
-    <span class="palette-prompt">&gt;</span>
-    <input type="text" id="palette-input" placeholder="cari perintah...">
-  </div>
-  <div class="palette-results" id="palette-results"></div>
-</div>
-
-<div id="notif"></div>
-
-<script src="js/script.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>
