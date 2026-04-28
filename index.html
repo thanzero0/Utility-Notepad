@@ -7,23 +7,26 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="menubar">
-    <div class="menu-item" id="menu-file">File</div>
-    <div class="menu-item" id="menu-edit">Edit</div>
-    <div class="menu-item" id="menu-format">Format</div>
-    <div class="menu-item" id="menu-view">View</div>
-    <div class="menu-item" id="menu-help">Help</div>
+  <div class="header">
+    <div class="tabs" id="tabs">
+      <!-- Tabs will be rendered here -->
+    </div>
+    <button id="btn-new" title="Halaman Baru">+</button>
+    <div class="spacer"></div>
+    <div class="actions">
+      <button id="btn-theme" title="Ubah Tema Gelap/Terang">◐</button>
+      <button id="btn-save" title="Simpan File">↓</button>
+    </div>
   </div>
   
   <textarea id="editor" spellcheck="false" autofocus></textarea>
   
   <div class="statusbar" id="statusbar">
-    <div class="status-left"></div>
+    <div class="status-left">
+        <span id="word-count">0</span> words
+    </div>
     <div class="status-right">
       <div class="status-item">Ln <span id="ln">1</span>, Col <span id="col">1</span></div>
-      <div class="status-item">100%</div>
-      <div class="status-item">Windows (CRLF)</div>
-      <div class="status-item">UTF-8</div>
     </div>
   </div>
 
