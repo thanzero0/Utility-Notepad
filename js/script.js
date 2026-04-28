@@ -7,12 +7,25 @@ const btnNew = document.getElementById('btn-new');
 const btnTheme = document.getElementById('btn-theme');
 const btnSave = document.getElementById('btn-save');
 
+// Modals
+const modalBackdrop = document.getElementById('modal-backdrop');
+const modalRename = document.getElementById('modal-rename');
+const renameInput = document.getElementById('rename-input');
+const btnRenameCancel = document.getElementById('btn-rename-cancel');
+const btnRenameSave = document.getElementById('btn-rename-save');
+
+const modalDownload = document.getElementById('modal-download');
+const downloadFilename = document.getElementById('download-filename');
+const btnDownloadCancel = document.getElementById('btn-download-cancel');
+const btnDownloadConfirm = document.getElementById('btn-download-confirm');
+
 const STORAGE_KEY = 'minimal_notepad_data';
 let state = {
   theme: 'light',
   activeTabId: null,
   tabs: []
 };
+let renamingTabId = null;
 
 // Generate random ID
 const genId = () => Math.random().toString(36).substr(2, 9);
@@ -20,9 +33,7 @@ const genId = () => Math.random().toString(36).substr(2, 9);
 function loadState() {
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) {
-    try {
-      state = JSON.parse(saved);
-    } catch(e) {}
+    try { state = JSON.parse(saved); } catch(e) {}
   }
   
   if (state.tabs.length === 0) {
@@ -69,12 +80,7 @@ function renderTabs() {
     nameEl.title = "Klik ganda untuk mengubah nama";
     nameEl.ondblclick = (e) => {
       e.stopPropagation();
-      const newName = prompt('Ubah nama file:', tab.title);
-      if (newName) {
-        tab.title = newName;
-        saveState();
-        renderTabs();
-      }
+      openRenameModal(tab);
     };
     
     const closeEl = document.createElement('span');
@@ -143,7 +149,7 @@ function closeTab(id) {
   loadActiveTab();
 }
 
-// Update Status Bar Position & Word Count
+// Status Bar
 function updateCursorPos() {
   const text = editor.value;
   const cursorPos = editor.selectionStart;
@@ -157,14 +163,13 @@ function updateCursorPos() {
   wordCountDisplay.textContent = words;
 }
 
-// Event Listeners
+// Editor Listeners
 editor.addEventListener('input', () => {
   updateCursorPos();
   saveState();
 });
 editor.addEventListener('keyup', updateCursorPos);
 editor.addEventListener('click', updateCursorPos);
-
 editor.addEventListener('keydown', function(e) {
   if (e.key === 'Tab') {
     e.preventDefault();
@@ -180,7 +185,51 @@ editor.addEventListener('keydown', function(e) {
 btnNew.addEventListener('click', newTab);
 btnTheme.addEventListener('click', toggleTheme);
 
+// ---- MODAL LOGIC ----
+function closeModal() {
+  modalBackdrop.classList.remove('show');
+  modalRename.classList.remove('show');
+  modalDownload.classList.remove('show');
+  editor.focus();
+}
+
+// Rename Modal
+function openRenameModal(tab) {
+  renamingTabId = tab.id;
+  renameInput.value = tab.title;
+  modalBackdrop.classList.add('show');
+  modalRename.classList.add('show');
+  renameInput.focus();
+  renameInput.select();
+}
+
+btnRenameCancel.addEventListener('click', closeModal);
+btnRenameSave.addEventListener('click', () => {
+  if (!renameInput.value.trim()) return;
+  const tab = state.tabs.find(t => t.id === renamingTabId);
+  if (tab) {
+    tab.title = renameInput.value.trim();
+    saveState();
+    renderTabs();
+  }
+  closeModal();
+});
+renameInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter') btnRenameSave.click();
+  if (e.key === 'Escape') closeModal();
+});
+
+// Download Modal
 btnSave.addEventListener('click', () => {
+  const tab = state.tabs.find(t => t.id === state.activeTabId);
+  downloadFilename.textContent = tab.title;
+  modalBackdrop.classList.add('show');
+  modalDownload.classList.add('show');
+  btnDownloadConfirm.focus();
+});
+
+btnDownloadCancel.addEventListener('click', closeModal);
+btnDownloadConfirm.addEventListener('click', () => {
   const tab = state.tabs.find(t => t.id === state.activeTabId);
   const blob = new Blob([editor.value], { type: 'text/plain' });
   const a = document.createElement('a');
@@ -188,7 +237,10 @@ btnSave.addEventListener('click', () => {
   a.download = tab.title;
   a.click();
   URL.revokeObjectURL(a.href);
+  closeModal();
 });
+
+modalBackdrop.addEventListener('click', closeModal);
 
 // Init
 loadState();

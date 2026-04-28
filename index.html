@@ -14,8 +14,11 @@
     <button id="btn-new" title="Halaman Baru">+</button>
     <div class="spacer"></div>
     <div class="actions">
-      <button id="btn-theme" title="Ubah Tema Gelap/Terang">◐</button>
-      <button id="btn-save" title="Simpan File">↓</button>
+      <button id="btn-theme" title="Ubah Tema Gelap/Terang">
+        <span class="icon-moon">🌙</span>
+        <span class="icon-sun">☀️</span>
+      </button>
+      <button id="btn-save" title="Simpan File">↓ Unduh</button>
     </div>
   </div>
   
@@ -27,6 +30,29 @@
     </div>
     <div class="status-right">
       <div class="status-item">Ln <span id="ln">1</span>, Col <span id="col">1</span></div>
+    </div>
+  </div>
+
+  <!-- Modal Background -->
+  <div id="modal-backdrop" class="modal-backdrop"></div>
+
+  <!-- Rename Modal -->
+  <div id="modal-rename" class="modal">
+    <div class="modal-title">Ubah Nama File</div>
+    <input type="text" id="rename-input" class="modal-input" placeholder="Nama file baru..." autocomplete="off">
+    <div class="modal-actions">
+      <button id="btn-rename-cancel" class="btn-cancel">Batal</button>
+      <button id="btn-rename-save" class="btn-primary">Simpan</button>
+    </div>
+  </div>
+
+  <!-- Download Modal -->
+  <div id="modal-download" class="modal">
+    <div class="modal-title">Unduh File?</div>
+    <p class="modal-desc">Apakah Anda yakin ingin mengunduh <strong id="download-filename"></strong>?</p>
+    <div class="modal-actions">
+      <button id="btn-download-cancel" class="btn-cancel">Batal</button>
+      <button id="btn-download-confirm" class="btn-primary">Unduh</button>
     </div>
   </div>
 
