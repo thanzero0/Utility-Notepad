@@ -187,9 +187,9 @@ btnTheme.addEventListener('click', toggleTheme);
 
 // ---- MODAL LOGIC ----
 function closeModal() {
-  modalBackdrop.classList.remove('show');
-  modalRename.classList.remove('show');
-  modalDownload.classList.remove('show');
+  modalBackdrop.classList.remove('active');
+  modalRename.classList.remove('active');
+  modalDownload.classList.remove('active');
   editor.focus();
 }
 
@@ -197,8 +197,8 @@ function closeModal() {
 function openRenameModal(tab) {
   renamingTabId = tab.id;
   renameInput.value = tab.title;
-  modalBackdrop.classList.add('show');
-  modalRename.classList.add('show');
+  modalBackdrop.classList.add('active');
+  modalRename.classList.add('active');
   renameInput.focus();
   renameInput.select();
 }
@@ -223,8 +223,8 @@ renameInput.addEventListener('keydown', e => {
 btnSave.addEventListener('click', () => {
   const tab = state.tabs.find(t => t.id === state.activeTabId);
   downloadFilename.textContent = tab.title;
-  modalBackdrop.classList.add('show');
-  modalDownload.classList.add('show');
+  modalBackdrop.classList.add('active');
+  modalDownload.classList.add('active');
   btnDownloadConfirm.focus();
 });
 
@@ -241,6 +241,18 @@ btnDownloadConfirm.addEventListener('click', () => {
 });
 
 modalBackdrop.addEventListener('click', closeModal);
+
+// Cursor Glow
+const cursorGlow = document.getElementById('cursor-glow');
+document.addEventListener('mousemove', (e) => {
+  cursorGlow.style.left = e.clientX + 'px';
+  cursorGlow.style.top = e.clientY + 'px';
+  cursorGlow.style.opacity = '1';
+});
+
+document.addEventListener('mouseleave', () => {
+  cursorGlow.style.opacity = '0';
+});
 
 // Init
 loadState();
