@@ -59,7 +59,7 @@ function saveState() {
 }
 
 function applyTheme() {
-  document.documentElement.setAttribute('data-theme', state.theme);
+  document.body.setAttribute('data-theme', state.theme);
 }
 
 function toggleTheme() {

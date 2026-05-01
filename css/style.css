@@ -201,16 +201,29 @@ body {
 /* Editor */
 .editor-container {
   flex: 1;
-  padding: 40px;
+  padding: 40px 20px;
   display: flex;
   justify-content: center;
   background-color: var(--bg-color);
+  overflow-y: auto;
+}
+
+.notepad-paper {
+  width: 100%;
+  max-width: 900px;
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
 }
 
 #editor {
   width: 100%;
-  max-width: 900px;
   height: 100%;
+  flex: 1;
   background: transparent;
   border: none;
   outline: none;
@@ -296,7 +309,16 @@ body {
 .modal-actions { display: flex; gap: 12px; justify-content: flex-end; }
 
 /* Theme Icons */
-[data-theme="light"] .sun-icon { display: none; }
-[data-theme="dark"] .moon-icon { display: none; }
-.moon-icon { display: none; }
+.sun-icon, .moon-icon {
+  display: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 [data-theme="light"] .moon-icon { display: block; }
+[data-theme="dark"] .sun-icon { display: block; }
