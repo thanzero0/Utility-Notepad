@@ -21,7 +21,7 @@ const btnDownloadConfirm = document.getElementById('btn-download-confirm');
 
 const STORAGE_KEY = 'minimal_notepad_data';
 let state = {
-  theme: 'light',
+  theme: 'dark',
   activeTabId: null,
   tabs: []
 };
